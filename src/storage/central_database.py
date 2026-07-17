@@ -56,9 +56,40 @@ class CentralDatabase:
         with self._connect() as conn:
             try:
                 conn.executescript(schema_sql)
+                self._run_web_platform_migrations(conn)
             except sqlite3.Error as exc:
                 raise CentralDatabaseError("Failed to initialize database schema") from exc
         logger.info("Central database schema initialized at %s", self._db_path)
+
+    @staticmethod
+    def _run_web_platform_migrations(conn: sqlite3.Connection) -> None:
+        """Apply additive migrations needed by the multi-user web workspace.
+
+        The original application calls its account table ``users`` (rather
+        than ``UserProfile``).  It is the canonical UserProfile store, so the
+        foreign key below deliberately targets it instead of creating a second
+        source of truth for user accounts.
+        """
+        columns = {row["name"] for row in conn.execute("PRAGMA table_info(users)")}
+        if "email" not in columns:
+            conn.execute("ALTER TABLE users ADD COLUMN email TEXT")
+
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS UserFilters (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+                project_name TEXT NOT NULL,
+                project_key TEXT NOT NULL,
+                jql_query TEXT NOT NULL,
+                is_active INTEGER NOT NULL DEFAULT 1,
+                created_at TEXT NOT NULL DEFAULT (datetime('now'))
+            )
+            """
+        )
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_user_filters_user ON UserFilters(user_id)"
+        )
 
     @contextmanager
     def _connect(self) -> Iterator[sqlite3.Connection]:
@@ -183,6 +214,27 @@ class CentralDatabase:
             return int(row["user_id"])
         return None
 
+    def verify_user_credentials(self, username: str, password: str) -> Optional[dict[str, object]]:
+        """Validate a web login and return safe session fields only.
+
+        Passwords are verified against the existing PBKDF2 ``password_hash``
+        and ``password_salt`` columns; neither credentials nor Jira secrets
+        are returned to the caller.
+        """
+        with self._connect() as conn:
+            row = conn.execute(
+                """
+                SELECT user_id, username, password_hash, password_salt,
+                       COALESCE(email, report_recipient_email) AS email
+                FROM users
+                WHERE username = ? AND is_active = 1
+                """,
+                (username,),
+            ).fetchone()
+        if row is None or not verify_password(password, row["password_hash"], row["password_salt"]):
+            return None
+        return {"id": int(row["user_id"]), "username": row["username"], "email": row["email"]}
+
     def get_user_profile(self, user_id: int) -> Optional[UserProfile]:
         """Load a fully resolved :class:`UserProfile`, including the
         DECRYPTED Jira secret. The caller is responsible for keeping this
@@ -254,6 +306,36 @@ class CentralDatabase:
         with self._connect() as conn:
             rows = conn.execute("SELECT user_id FROM users WHERE is_active = 1").fetchall()
             return [int(r["user_id"]) for r in rows]
+
+    def list_active_users(self) -> list[sqlite3.Row]:
+        """Return safe, lightweight rows for every active user."""
+        with self._connect() as conn:
+            return conn.execute(
+                "SELECT user_id, username, COALESCE(email, report_recipient_email) AS email "
+                "FROM users WHERE is_active = 1 ORDER BY username"
+            ).fetchall()
+
+    # ==================================================================
+    # Dynamic web-managed JQL filters
+    # ==================================================================
+    def add_user_filter(self, user_id: int, project_name: str, project_key: str, jql_query: str) -> int:
+        """Add a JQL tracker owned by exactly one user."""
+        with self._connect() as conn:
+            cursor = conn.execute(
+                "INSERT INTO UserFilters (user_id, project_name, project_key, jql_query) "
+                "VALUES (?, ?, ?, ?)",
+                (user_id, project_name.strip(), project_key.strip().upper(), jql_query.strip()),
+            )
+            return int(cursor.lastrowid)
+
+    def get_user_filters(self, user_id: int) -> list[sqlite3.Row]:
+        """Fetch both active and inactive filters belonging to ``user_id``."""
+        with self._connect() as conn:
+            return conn.execute(
+                "SELECT id, user_id, project_name, project_key, jql_query, is_active, created_at "
+                "FROM UserFilters WHERE user_id = ? ORDER BY id DESC",
+                (user_id,),
+            ).fetchall()
 
     def list_users_summary(self) -> list[sqlite3.Row]:
         """Lightweight listing for the admin CLI (no secrets)."""

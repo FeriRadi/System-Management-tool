@@ -118,30 +118,47 @@ class UserReminderWorkflow:
         sent_count = 0
         try:
             all_issues: list[tuple[str, JiraIssue]] = []  # (project_key, issue)
-            for project in self._profile.jira_projects:
-                if not project.is_enabled:
-                    continue
-                jql = project.effective_jql(today_iso=date.today().isoformat())
-                if jql is None:
-                    logger.warning(
-                        "User %s: project '%s' has no JQL configured - skipping (no global default JQL)",
-                        self._profile.username,
-                        project.project_key,
-                    )
-                    continue
+            filters = self._database.get_user_filters(self._profile.user_id)
+            active_filters = [tracker for tracker in filters if tracker["is_active"]]
+
+            # UserFilters is the web workspace's source of truth. Keep the
+            # previous jira_projects path only as a backward-compatible
+            # fallback for existing installations that have not added a web
+            # tracker yet.
+            if active_filters:
+                configured_queries = [
+                    (tracker["project_key"], tracker["jql_query"])
+                    for tracker in active_filters
+                ]
+            else:
+                configured_queries = []
+                for project in self._profile.jira_projects:
+                    if not project.is_enabled:
+                        continue
+                    jql = project.effective_jql(today_iso=date.today().isoformat())
+                    if jql is None:
+                        logger.warning(
+                            "User %s: project '%s' has no JQL configured - skipping",
+                            self._profile.username,
+                            project.project_key,
+                        )
+                        continue
+                    configured_queries.append((project.project_key, jql))
+
+            for project_key, jql in configured_queries:
                 try:
                     issues = self._jira.search(jql)
                 except JiraClientError:
                     logger.exception(
                         "User %s: Jira search failed for project '%s'",
                         self._profile.username,
-                        project.project_key,
+                        project_key,
                     )
                     continue
                 self._database.save_jira_tasks(
-                    self._profile.user_id, project.project_key, issues
+                    self._profile.user_id, project_key, issues
                 )
-                all_issues.extend((project.project_key, issue) for issue in issues)
+                all_issues.extend((project_key, issue) for issue in issues)
 
             grouped = self._group_by_assignee([issue for _, issue in all_issues])
             already_sent_today = self._database.count_reminders_sent_today(
@@ -182,7 +199,7 @@ class UserReminderWorkflow:
                 execution_id,
                 "SUCCESS",
                 f"Sent {sent_count} reminder(s) for {len(all_issues)} issue(s) across "
-                f"{len(self._profile.jira_projects)} configured project(s)",
+                f"{len(configured_queries)} configured filter(s)",
             )
         except Exception as exc:  # pragma: no cover - safety net
             logger.exception(
@@ -211,13 +228,18 @@ class UserReminderWorkflow:
         # entry_id, conversation_id, conversation_index = self._outlook.send_html_email(
         #     to_email=assignee_email, subject=subject, html_body=html_body
         # )
-        entry_id, conversation_id, conversation_index = (
-            self._smtp_sender.send_html_email(
-                to_email=assignee_email,
-                subject=subject,
-                html_body=html_body,
-                from_email=self._profile.outlook_account or "jira-reminders@crouse.ir",
-            )
+        tracking = self._smtp_sender.send_html_email(
+            to_email=assignee_email,
+            subject=subject,
+            html_body=html_body,
+            from_email=self._profile.outlook_account or "jira-reminders@crouse.ir",
+        )
+        if not isinstance(tracking, tuple) or len(tracking) != 3:
+            raise RuntimeError("SMTP sender returned invalid tracking metadata")
+        entry_id, conversation_id, conversation_index = tracking
+        logger.info(
+            "User %s: SMTP tracking entry_id=%s conversation_id=%s",
+            self._profile.username, entry_id, conversation_id,
         )
 
         reminder = ReminderEmail(
@@ -255,6 +277,31 @@ class UserReminderWorkflow:
                 for i in issues
             ],
         )
+
+
+class MultiUserReminderWorkflow:
+    """Run the reminder engine once for every active user.
+
+    Schedulers may still invoke :class:`UserReminderWorkflow` individually;
+    this runner is useful for service/CLI executions and makes the multi-user
+    iteration explicit at the workflow boundary.
+    """
+
+    def __init__(self, settings: Settings, database: CentralDatabase) -> None:
+        self._settings = settings
+        self._database = database
+
+    def run(self) -> int:
+        total_sent = 0
+        for user in self._database.list_active_users():
+            profile = self._database.get_user_profile(int(user["user_id"]))
+            if profile is None:
+                continue
+            try:
+                total_sent += UserReminderWorkflow(self._settings, self._database, profile).run()
+            except Exception:
+                logger.exception("Reminder execution failed for user %s", user["username"])
+        return total_sent
 
 
 # def _settings_with_outlook_account(

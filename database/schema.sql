@@ -66,6 +66,20 @@ CREATE TABLE IF NOT EXISTS jira_projects (
 
 CREATE INDEX IF NOT EXISTS idx_jira_projects_user ON jira_projects (user_id);
 
+-- Web-managed dynamic JQL trackers.  The canonical user-profile table in
+-- this application is named `users` (not `UserProfile`).
+CREATE TABLE IF NOT EXISTS UserFilters (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id      INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+    project_name TEXT NOT NULL,
+    project_key  TEXT NOT NULL,
+    jql_query    TEXT NOT NULL,
+    is_active    INTEGER NOT NULL DEFAULT 1,
+    created_at   TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_user_filters_user ON UserFilters (user_id);
+
 -- ---------------------------------------------------------------------------
 -- scheduler_jobs: this user's reminder schedule + Outlook polling interval.
 -- Supports: enable/disable (is_enabled), configurable weekdays+time
