@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — Jira Reminder{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <header class="flex items-center justify-between">
+        <h2 class="text-2xl font-semibold">Dashboard</h2>
+    </header>
+
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="p-4 bg-gray-800 rounded shadow">
+            <div class="text-sm text-gray-400">Active User</div>
+            <div class="mt-2 text-lg font-medium">{{ profile.username or profile.user_id }}</div>
+            {% if profile.display_name %}
+                <div class="text-sm text-gray-400">{{ profile.display_name }}</div>
+            {% endif %}
+        </div>
+
+        <div class="p-4 bg-gray-800 rounded shadow">
+            <div class="text-sm text-gray-400">Monitored Projects</div>
+            <div class="mt-2 text-lg font-medium">{{ profile.jira_projects|length }}</div>
+            <div class="text-sm text-gray-400">Active and monitored by scheduler</div>
+        </div>
+
+        <div class="p-4 bg-gray-800 rounded shadow">
+            <div class="text-sm text-gray-400">Last Execution</div>
+            {% if logs and logs|length > 0 %}
+                <div class="mt-2 text-lg font-medium">{{ logs[0].get('when') or logs[0].get('timestamp') or '—' }}</div>
+                <div class="text-sm text-gray-400">{{ logs[0].get('message') or logs[0].get('msg') or '' }}</div>
+            {% else %}
+                <div class="mt-2 text-lg font-medium">No runs yet</div>
+            {% endif %}
+        </div>
+    </section>
+
+    <section>
+        <h3 class="text-lg font-semibold mb-2">Recent Logs</h3>
+        <div class="bg-gray-800 rounded shadow p-4">
+            {% if logs and logs|length > 0 %}
+                <ul class="space-y-2 max-h-64 overflow-y-auto">
+                    {% for l in logs[:10] %}
+                        <li class="flex items-start space-x-3">
+                            <div class="text-xs text-gray-400 w-36">{{ l.get('when') or l.get('timestamp') or '' }}</div>
+                            <div class="text-sm">{{ l.get('message') or l.get('msg') or l.get('details') or '' }}</div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <div class="text-gray-400">No logs found for this user.</div>
+            {% endif %}
+        </div>
+    </section>
+
+</div>
+{% endblock %}

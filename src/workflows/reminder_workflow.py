@@ -25,7 +25,7 @@ from src.jira.client import JiraClient, JiraClientError
 from src.models.domain import JiraIssue, ReminderEmail
 
 # from src.outlook.client import OutlookClient, OutlookClientError
-from src.email_sender.smtp_client import SmtpEmailSender
+from src.reminders.smtp_client import SmtpEmailSender
 from src.storage.central_database import CentralDatabase
 from src.users.models import UserProfile
 from src.utils.id_generator import generate_reminder_id

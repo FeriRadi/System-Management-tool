@@ -266,3 +266,338 @@ pywintypes.com_error: (-2147352567, 'Exception occurred.', (4096, 'Microsoft Out
 2026-07-17 12:00:37,114 | INFO     | src.email_sender.smtp_client | Connecting to SMTP server localhost:1025...
 2026-07-17 12:00:38,454 | INFO     | src.email_sender.smtp_client | Email successfully sent to h.farzandi@crouse.ir
 2026-07-17 12:00:38,467 | INFO     | src.workflows.reminder_workflow | User F.Radfar101799: sent reminder REM-20260717-006 to h.farzandi@crouse.ir covering 2 issue(s)
+2026-07-17 13:22:24,782 | INFO     | src.storage.central_database | Central database schema initialized at C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\database\reminders.db
+2026-07-17 13:24:15,986 | INFO     | src.storage.central_database | Central database schema initialized at C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\database\reminders.db
+2026-07-17 13:24:16,011 | INFO     | src.jira.client | Querying Jira with JQL: project = 'Envoy Cockpit - AC8015I Platform' AND reporter = H.Farzandi116183 AND assignee = H.Farzandi116183 AND resolution = Unresolved AND duedate IS NOT EMPTY AND duedate < startOfDay()
+2026-07-17 13:24:16,829 | INFO     | src.jira.client | Jira returned 2 issue(s)
+2026-07-17 13:24:16,842 | INFO     | src.jira.client | Querying Jira with JQL: project = 'Envoy Cockpit - AC8015I Platform' AND reporter =F.Radfar101799 AND assignee = H.Farzandi116183 AND resolution = Unresolved AND duedate IS NOT EMPTY AND duedate < startOfDay()
+2026-07-17 13:24:16,860 | INFO     | src.jira.client | Jira returned 0 issue(s)
+2026-07-17 13:24:16,869 | ERROR    | src.workflows.reminder_workflow | User F.Radfar101799: SMTP failed to send reminder to h.farzandi@crouse.ir: 'SmtpEmailSender' object has no attribute 'send_html_email'
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 170, in run
+    self._send_one_reminder(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        reminder_id, assignee_email, assignee_issues
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 215, in _send_one_reminder
+    self._smtp_sender.send_html_email(
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'SmtpEmailSender' object has no attribute 'send_html_email'
+2026-07-17 13:26:00,186 | INFO     | src.storage.central_database | Central database schema initialized at C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\database\reminders.db
+2026-07-17 13:26:00,207 | INFO     | src.jira.client | Querying Jira with JQL: project = 'Envoy Cockpit - AC8015I Platform' AND reporter = H.Farzandi116183 AND assignee = H.Farzandi116183 AND resolution = Unresolved AND duedate IS NOT EMPTY AND duedate < startOfDay()
+2026-07-17 13:26:00,261 | INFO     | src.jira.client | Jira returned 2 issue(s)
+2026-07-17 13:26:00,274 | INFO     | src.jira.client | Querying Jira with JQL: project = 'Envoy Cockpit - AC8015I Platform' AND reporter =F.Radfar101799 AND assignee = H.Farzandi116183 AND resolution = Unresolved AND duedate IS NOT EMPTY AND duedate < startOfDay()
+2026-07-17 13:26:00,288 | INFO     | src.jira.client | Jira returned 0 issue(s)
+2026-07-17 13:26:00,297 | ERROR    | src.workflows.reminder_workflow | User F.Radfar101799: SMTP failed to send reminder to h.farzandi@crouse.ir: SmtpEmailSender.send_html_email() got an unexpected keyword argument 'to_email'
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 170, in run
+    self._send_one_reminder(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        reminder_id, assignee_email, assignee_issues
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 215, in _send_one_reminder
+    self._smtp_sender.send_html_email(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        to_email=assignee_email,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        from_email=self._profile.outlook_account or "jira-reminders@crouse.ir",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+TypeError: SmtpEmailSender.send_html_email() got an unexpected keyword argument 'to_email'
+2026-07-17 13:32:31,217 | INFO     | src.storage.central_database | Central database schema initialized at C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\database\reminders.db
+2026-07-17 13:33:25,773 | INFO     | src.storage.central_database | Central database schema initialized at C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\database\reminders.db
+2026-07-17 13:33:25,797 | INFO     | src.jira.client | Querying Jira with JQL: project = 'Envoy Cockpit - AC8015I Platform' AND reporter = H.Farzandi116183 AND resolution = Unresolved AND duedate IS NOT EMPTY AND duedate < startOfDay()
+2026-07-17 13:33:25,866 | INFO     | src.jira.client | Jira returned 7 issue(s)
+2026-07-17 13:33:25,879 | INFO     | src.jira.client | Querying Jira with JQL: project = 'Envoy Cockpit - AC8015I Platform' AND reporter =F.Radfar101799 AND assignee = H.Farzandi116183 AND resolution = Unresolved AND duedate IS NOT EMPTY AND duedate < startOfDay()
+2026-07-17 13:33:25,899 | INFO     | src.jira.client | Jira returned 0 issue(s)
+2026-07-17 13:33:25,908 | ERROR    | src.workflows.reminder_workflow | User F.Radfar101799: SMTP failed to send reminder to a.delavar@crouse.ir: SmtpEmailSender.send_html_email() got an unexpected keyword argument 'to_email'
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 170, in run
+    self._send_one_reminder(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        reminder_id, assignee_email, assignee_issues
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 215, in _send_one_reminder
+    self._smtp_sender.send_html_email(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        to_email=assignee_email,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        from_email=self._profile.outlook_account or "jira-reminders@crouse.ir",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+TypeError: SmtpEmailSender.send_html_email() got an unexpected keyword argument 'to_email'
+2026-07-17 13:33:25,909 | ERROR    | src.workflows.reminder_workflow | User F.Radfar101799: SMTP failed to send reminder to h.farzandi@crouse.ir: SmtpEmailSender.send_html_email() got an unexpected keyword argument 'to_email'
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 170, in run
+    self._send_one_reminder(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        reminder_id, assignee_email, assignee_issues
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 215, in _send_one_reminder
+    self._smtp_sender.send_html_email(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        to_email=assignee_email,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        from_email=self._profile.outlook_account or "jira-reminders@crouse.ir",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+TypeError: SmtpEmailSender.send_html_email() got an unexpected keyword argument 'to_email'
+2026-07-17 13:33:25,910 | ERROR    | src.workflows.reminder_workflow | User F.Radfar101799: SMTP failed to send reminder to a.karimianpour@crouse.ir: SmtpEmailSender.send_html_email() got an unexpected keyword argument 'to_email'
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 170, in run
+    self._send_one_reminder(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        reminder_id, assignee_email, assignee_issues
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 215, in _send_one_reminder
+    self._smtp_sender.send_html_email(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        to_email=assignee_email,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        from_email=self._profile.outlook_account or "jira-reminders@crouse.ir",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+TypeError: SmtpEmailSender.send_html_email() got an unexpected keyword argument 'to_email'
+2026-07-17 13:33:25,912 | ERROR    | src.workflows.reminder_workflow | User F.Radfar101799: SMTP failed to send reminder to b.felegari@crouse.ir: SmtpEmailSender.send_html_email() got an unexpected keyword argument 'to_email'
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 170, in run
+    self._send_one_reminder(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        reminder_id, assignee_email, assignee_issues
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 215, in _send_one_reminder
+    self._smtp_sender.send_html_email(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        to_email=assignee_email,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        from_email=self._profile.outlook_account or "jira-reminders@crouse.ir",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+TypeError: SmtpEmailSender.send_html_email() got an unexpected keyword argument 'to_email'
+2026-07-17 13:33:25,913 | ERROR    | src.workflows.reminder_workflow | User F.Radfar101799: SMTP failed to send reminder to f.hasannezhad@crouse.ir: SmtpEmailSender.send_html_email() got an unexpected keyword argument 'to_email'
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 170, in run
+    self._send_one_reminder(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        reminder_id, assignee_email, assignee_issues
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 215, in _send_one_reminder
+    self._smtp_sender.send_html_email(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        to_email=assignee_email,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        from_email=self._profile.outlook_account or "jira-reminders@crouse.ir",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+TypeError: SmtpEmailSender.send_html_email() got an unexpected keyword argument 'to_email'
+2026-07-17 13:35:59,949 | INFO     | src.storage.central_database | Central database schema initialized at C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\database\reminders.db
+2026-07-17 13:35:59,971 | INFO     | src.jira.client | Querying Jira with JQL: project = 'Envoy Cockpit - AC8015I Platform' AND reporter = H.Farzandi116183 AND resolution = Unresolved AND duedate IS NOT EMPTY AND duedate < startOfDay()
+2026-07-17 13:36:00,056 | INFO     | src.jira.client | Jira returned 7 issue(s)
+2026-07-17 13:36:00,073 | INFO     | src.jira.client | Querying Jira with JQL: project = 'Envoy Cockpit - AC8015I Platform' AND reporter =F.Radfar101799 AND assignee = H.Farzandi116183 AND resolution = Unresolved AND duedate IS NOT EMPTY AND duedate < startOfDay()
+2026-07-17 13:36:00,088 | INFO     | src.jira.client | Jira returned 0 issue(s)
+2026-07-17 13:36:00,097 | ERROR    | src.workflows.reminder_workflow | User F.Radfar101799: SMTP failed to send reminder to a.delavar@crouse.ir: SmtpEmailSender.send_html_email() missing 1 required positional argument: 'body_html'
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 170, in run
+    self._send_one_reminder(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        reminder_id, assignee_email, assignee_issues
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 215, in _send_one_reminder
+    self._smtp_sender.send_html_email(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        to_email=assignee_email,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        from_email=self._profile.outlook_account or "jira-reminders@crouse.ir",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+TypeError: SmtpEmailSender.send_html_email() missing 1 required positional argument: 'body_html'
+2026-07-17 13:36:00,098 | ERROR    | src.workflows.reminder_workflow | User F.Radfar101799: SMTP failed to send reminder to h.farzandi@crouse.ir: SmtpEmailSender.send_html_email() missing 1 required positional argument: 'body_html'
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 170, in run
+    self._send_one_reminder(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        reminder_id, assignee_email, assignee_issues
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 215, in _send_one_reminder
+    self._smtp_sender.send_html_email(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        to_email=assignee_email,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        from_email=self._profile.outlook_account or "jira-reminders@crouse.ir",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+TypeError: SmtpEmailSender.send_html_email() missing 1 required positional argument: 'body_html'
+2026-07-17 13:36:00,099 | ERROR    | src.workflows.reminder_workflow | User F.Radfar101799: SMTP failed to send reminder to a.karimianpour@crouse.ir: SmtpEmailSender.send_html_email() missing 1 required positional argument: 'body_html'
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 170, in run
+    self._send_one_reminder(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        reminder_id, assignee_email, assignee_issues
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 215, in _send_one_reminder
+    self._smtp_sender.send_html_email(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        to_email=assignee_email,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        from_email=self._profile.outlook_account or "jira-reminders@crouse.ir",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+TypeError: SmtpEmailSender.send_html_email() missing 1 required positional argument: 'body_html'
+2026-07-17 13:36:00,100 | ERROR    | src.workflows.reminder_workflow | User F.Radfar101799: SMTP failed to send reminder to b.felegari@crouse.ir: SmtpEmailSender.send_html_email() missing 1 required positional argument: 'body_html'
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 170, in run
+    self._send_one_reminder(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        reminder_id, assignee_email, assignee_issues
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 215, in _send_one_reminder
+    self._smtp_sender.send_html_email(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        to_email=assignee_email,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        from_email=self._profile.outlook_account or "jira-reminders@crouse.ir",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+TypeError: SmtpEmailSender.send_html_email() missing 1 required positional argument: 'body_html'
+2026-07-17 13:36:00,101 | ERROR    | src.workflows.reminder_workflow | User F.Radfar101799: SMTP failed to send reminder to f.hasannezhad@crouse.ir: SmtpEmailSender.send_html_email() missing 1 required positional argument: 'body_html'
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 170, in run
+    self._send_one_reminder(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        reminder_id, assignee_email, assignee_issues
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 215, in _send_one_reminder
+    self._smtp_sender.send_html_email(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        to_email=assignee_email,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        from_email=self._profile.outlook_account or "jira-reminders@crouse.ir",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+TypeError: SmtpEmailSender.send_html_email() missing 1 required positional argument: 'body_html'
+2026-07-17 13:37:07,203 | INFO     | src.storage.central_database | Central database schema initialized at C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\database\reminders.db
+2026-07-17 13:37:07,228 | INFO     | src.jira.client | Querying Jira with JQL: project = 'Envoy Cockpit - AC8015I Platform' AND reporter = H.Farzandi116183 AND resolution = Unresolved AND duedate IS NOT EMPTY AND duedate < startOfDay()
+2026-07-17 13:37:07,304 | INFO     | src.jira.client | Jira returned 7 issue(s)
+2026-07-17 13:37:07,317 | INFO     | src.jira.client | Querying Jira with JQL: project = 'Envoy Cockpit - AC8015I Platform' AND reporter =F.Radfar101799 AND assignee = H.Farzandi116183 AND resolution = Unresolved AND duedate IS NOT EMPTY AND duedate < startOfDay()
+2026-07-17 13:37:07,331 | INFO     | src.jira.client | Jira returned 0 issue(s)
+2026-07-17 13:37:08,619 | ERROR    | src.workflows.reminder_workflow | User F.Radfar101799: SMTP failed to send reminder to a.delavar@crouse.ir: cannot unpack non-iterable bool object
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 170, in run
+    self._send_one_reminder(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        reminder_id, assignee_email, assignee_issues
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 214, in _send_one_reminder
+    entry_id, conversation_id, conversation_index = (
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable bool object
+2026-07-17 13:37:09,499 | ERROR    | src.workflows.reminder_workflow | User F.Radfar101799: SMTP failed to send reminder to h.farzandi@crouse.ir: cannot unpack non-iterable bool object
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 170, in run
+    self._send_one_reminder(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        reminder_id, assignee_email, assignee_issues
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 214, in _send_one_reminder
+    entry_id, conversation_id, conversation_index = (
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable bool object
+2026-07-17 13:37:10,370 | ERROR    | src.workflows.reminder_workflow | User F.Radfar101799: SMTP failed to send reminder to a.karimianpour@crouse.ir: cannot unpack non-iterable bool object
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 170, in run
+    self._send_one_reminder(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        reminder_id, assignee_email, assignee_issues
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 214, in _send_one_reminder
+    entry_id, conversation_id, conversation_index = (
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable bool object
+2026-07-17 13:37:11,218 | ERROR    | src.workflows.reminder_workflow | User F.Radfar101799: SMTP failed to send reminder to b.felegari@crouse.ir: cannot unpack non-iterable bool object
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 170, in run
+    self._send_one_reminder(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        reminder_id, assignee_email, assignee_issues
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 214, in _send_one_reminder
+    entry_id, conversation_id, conversation_index = (
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable bool object
+2026-07-17 13:37:12,074 | ERROR    | src.workflows.reminder_workflow | User F.Radfar101799: SMTP failed to send reminder to f.hasannezhad@crouse.ir: cannot unpack non-iterable bool object
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 170, in run
+    self._send_one_reminder(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        reminder_id, assignee_email, assignee_issues
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 214, in _send_one_reminder
+    entry_id, conversation_id, conversation_index = (
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable bool object
+2026-07-17 13:38:12,185 | INFO     | src.storage.central_database | Central database schema initialized at C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\database\reminders.db
+2026-07-17 13:38:12,210 | INFO     | src.jira.client | Querying Jira with JQL: project = 'Envoy Cockpit - AC8015I Platform' AND reporter = H.Farzandi116183 AND resolution = Unresolved AND duedate IS NOT EMPTY AND duedate < startOfDay()
+2026-07-17 13:38:12,281 | INFO     | src.jira.client | Jira returned 7 issue(s)
+2026-07-17 13:38:12,293 | INFO     | src.jira.client | Querying Jira with JQL: project = 'Envoy Cockpit - AC8015I Platform' AND reporter =F.Radfar101799 AND assignee = H.Farzandi116183 AND resolution = Unresolved AND duedate IS NOT EMPTY AND duedate < startOfDay()
+2026-07-17 13:38:12,308 | INFO     | src.jira.client | Jira returned 0 issue(s)
+2026-07-17 13:38:13,583 | INFO     | src.workflows.reminder_workflow | User F.Radfar101799: sent reminder REM-20260717-007 to a.delavar@crouse.ir covering 2 issue(s)
+2026-07-17 13:38:14,442 | INFO     | src.workflows.reminder_workflow | User F.Radfar101799: sent reminder REM-20260717-008 to h.farzandi@crouse.ir covering 2 issue(s)
+2026-07-17 13:38:15,301 | INFO     | src.workflows.reminder_workflow | User F.Radfar101799: sent reminder REM-20260717-009 to a.karimianpour@crouse.ir covering 1 issue(s)
+2026-07-17 13:38:16,160 | INFO     | src.workflows.reminder_workflow | User F.Radfar101799: sent reminder REM-20260717-010 to b.felegari@crouse.ir covering 1 issue(s)
+2026-07-17 13:38:17,015 | INFO     | src.workflows.reminder_workflow | User F.Radfar101799: sent reminder REM-20260717-011 to f.hasannezhad@crouse.ir covering 1 issue(s)

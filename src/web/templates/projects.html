@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Projects — Jira Reminder{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <header class="flex items-center justify-between">
+        <h2 class="text-2xl font-semibold">Projects</h2>
+    </header>
+
+    <section class="bg-gray-800 rounded shadow p-4">
+        <form id="add-project-form" class="flex flex-col sm:flex-row sm:items-end gap-3">
+            <div class="flex-1">
+                <label class="text-sm text-gray-400">Project Key</label>
+                <input name="project_key" id="project_key" class="w-full mt-1 p-2 bg-gray-900 border border-gray-700 rounded" placeholder="ABC" />
+            </div>
+            <div class="flex-1">
+                <label class="text-sm text-gray-400">JQL (optional)</label>
+                <input name="jql" id="jql" class="w-full mt-1 p-2 bg-gray-900 border border-gray-700 rounded" placeholder="project = ABC" />
+            </div>
+            <div>
+                <button type="submit" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 rounded">Add</button>
+            </div>
+        </form>
+    </section>
+
+    <section>
+        <div class="bg-gray-800 rounded shadow p-4 overflow-x-auto">
+            <table class="w-full table-auto">
+                <thead>
+                    <tr class="text-left text-sm text-gray-400">
+                        <th class="px-3 py-2">Project Key</th>
+                        <th class="px-3 py-2">JQL</th>
+                        <th class="px-3 py-2">Enabled</th>
+                        <th class="px-3 py-2">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="projects-tbody" class="text-sm">
+                    {% for p in projects %}
+                        <tr class="border-t border-gray-700">
+                            <td class="px-3 py-2">{{ p.project_key }}</td>
+                              <td class="px-3 py-2">{{ p.jql_query }}</td>
+                              <td class="px-3 py-2">{% if p.is_enabled %}<span class="text-green-400">Yes</span>{% else %}<span class="text-red-400">No</span>{% endif %}</td>
+                            <td class="px-3 py-2">
+                                <button data-key="{{ p.project_key }}" class="delete-btn px-2 py-1 bg-red-600 hover:bg-red-500 rounded text-sm">Delete</button>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="px-3 py-4 text-gray-400">No projects configured.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<script>
+document.getElementById('add-project-form').addEventListener('submit', async function(e){
+    e.preventDefault();
+    const key = document.getElementById('project_key').value.trim();
+    const jql = document.getElementById('jql').value.trim();
+    if(!key) return alert('Project key required');
+
+    const form = new FormData();
+    form.append('project_key', key);
+    form.append('jql', jql);
+
+    const res = await fetch('{{ url_for("add_project_api") }}', { method: 'POST', body: form });
+    const json = await res.json();
+    if(json.ok){
+        // simple prepend
+        const tbody = document.getElementById('projects-tbody');
+        const tr = document.createElement('tr');
+        tr.className = 'border-t border-gray-700';
+        tr.innerHTML = `<td class="px-3 py-2">${key}</td><td class="px-3 py-2">${jql}</td><td class="px-3 py-2"><span class="text-green-400">Yes</span></td><td class="px-3 py-2"><button data-key="${key}" class="delete-btn px-2 py-1 bg-red-600 hover:bg-red-500 rounded text-sm">Delete</button></td>`;
+        tbody.prepend(tr);
+        document.getElementById('project_key').value = '';
+        document.getElementById('jql').value = '';
+    } else {
+        alert(json.error || 'Failed to add project');
+    }
+});
+
+document.getElementById('projects-tbody').addEventListener('click', async function(e){
+    if(!e.target.classList.contains('delete-btn')) return;
+    const key = e.target.getAttribute('data-key');
+    if(!confirm('Disable project ' + key + '?')) return;
+    const res = await fetch('/projects/delete/' + encodeURIComponent(key), { method: 'POST' });
+    const json = await res.json();
+    if(json.ok){
+        // remove row
+        const row = e.target.closest('tr');
+        if(row) row.remove();
+    } else {
+        alert(json.error || 'Failed to delete');
+    }
+});
+</script>
+
+{% endblock %}
