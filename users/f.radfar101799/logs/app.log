@@ -1,0 +1,211 @@
+2026-07-16 10:17:11,498 | INFO     | src.jira.client | Querying Jira with JQL: project = '8 FL, CAN LS, HS CG903' and status != Closed AND status != Resolved AND reporter = currentUser() AND assignee != currentUser()
+2026-07-16 10:17:12,703 | ERROR    | src.workflows.reminder_workflow | User f.radfar101799: Jira search failed for project '8 FL, CAN LS, HS CG903'
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 100, in run
+    issues = self._jira.search(jql)
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\jira\client.py", line 128, in search
+    response = self._request("GET", self.SEARCH_ENDPOINT, params=params)
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\jira\client.py", line 86, in _request
+    raise JiraClientError(
+    ...<2 lines>...
+    )
+src.jira.client.JiraClientError: Jira request to /rest/api/2/search failed with HTTP 503: 
+2026-07-16 10:18:20,441 | INFO     | src.jira.client | Querying Jira with JQL: project = '8 FL, CAN LS, HS CG903' and status != Closed AND status != Resolved AND reporter = currentUser() AND assignee != currentUser()
+2026-07-16 10:18:20,528 | ERROR    | src.workflows.reminder_workflow | User f.radfar101799: Jira search failed for project '8 FL, CAN LS, HS CG903'
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 100, in run
+    issues = self._jira.search(jql)
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\jira\client.py", line 128, in search
+    response = self._request("GET", self.SEARCH_ENDPOINT, params=params)
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\jira\client.py", line 82, in _request
+    raise JiraClientError("Jira authentication failed - check credentials")
+src.jira.client.JiraClientError: Jira authentication failed - check credentials
+2026-07-16 10:19:14,296 | INFO     | src.jira.client | Querying Jira with JQL: project = '8 FL, CAN LS, HS CG903' and status != Closed AND status != Resolved AND reporter = currentUser() AND assignee != currentUser()
+2026-07-16 10:19:14,344 | ERROR    | src.workflows.reminder_workflow | User f.radfar101799: Jira search failed for project '8 FL, CAN LS, HS CG903'
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 100, in run
+    issues = self._jira.search(jql)
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\jira\client.py", line 128, in search
+    response = self._request("GET", self.SEARCH_ENDPOINT, params=params)
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\jira\client.py", line 82, in _request
+    raise JiraClientError("Jira authentication failed - check credentials")
+src.jira.client.JiraClientError: Jira authentication failed - check credentials
+2026-07-16 10:20:35,797 | INFO     | src.jira.client | Querying Jira with JQL: project = '8 FL, CAN LS, HS CG903' and status != Closed AND status != Resolved AND reporter = currentUser() AND assignee != currentUser()
+2026-07-16 10:20:35,855 | ERROR    | src.workflows.reminder_workflow | User f.radfar101799: Jira search failed for project '8 FL, CAN LS, HS CG903'
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 100, in run
+    issues = self._jira.search(jql)
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\jira\client.py", line 128, in search
+    response = self._request("GET", self.SEARCH_ENDPOINT, params=params)
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\jira\client.py", line 82, in _request
+    raise JiraClientError("Jira authentication failed - check credentials")
+src.jira.client.JiraClientError: Jira authentication failed - check credentials
+2026-07-16 11:27:57,354 | INFO     | src.jira.client | Querying Jira with JQL: project = '8 FL, CAN LS, HS CG903' and status != Closed AND status != Resolved AND reporter = currentUser() AND assignee != currentUser()
+2026-07-16 11:27:57,394 | ERROR    | src.workflows.reminder_workflow | User f.radfar101799: Jira search failed for project '8 FL, CAN LS, HS CG903'
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 100, in run
+    issues = self._jira.search(jql)
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\jira\client.py", line 128, in search
+    response = self._request("GET", self.SEARCH_ENDPOINT, params=params)
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\jira\client.py", line 82, in _request
+    raise JiraClientError("Jira authentication failed - check credentials")
+src.jira.client.JiraClientError: Jira authentication failed - check credentials
+2026-07-16 11:29:01,091 | INFO     | src.jira.client | Querying Jira with JQL: project = '8 FL, CAN LS, HS CG903' and status != Closed AND status != Resolved AND reporter = currentUser() AND assignee != currentUser()
+2026-07-16 11:29:01,148 | ERROR    | src.workflows.reminder_workflow | User f.radfar101799: Jira search failed for project '8 FL, CAN LS, HS CG903'
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 100, in run
+    issues = self._jira.search(jql)
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\jira\client.py", line 128, in search
+    response = self._request("GET", self.SEARCH_ENDPOINT, params=params)
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\jira\client.py", line 82, in _request
+    raise JiraClientError("Jira authentication failed - check credentials")
+src.jira.client.JiraClientError: Jira authentication failed - check credentials
+2026-07-16 14:14:27,948 | INFO     | src.jira.client | Querying Jira with JQL: project = '8 FL, CAN LS, HS CG903' and status != Closed AND status != Resolved AND reporter = currentUser() AND assignee != currentUser()
+2026-07-16 14:14:28,012 | ERROR    | src.workflows.reminder_workflow | User f.radfar101799: Jira search failed for project '8 FL, CAN LS, HS CG903'
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 100, in run
+    issues = self._jira.search(jql)
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\jira\client.py", line 128, in search
+    response = self._request("GET", self.SEARCH_ENDPOINT, params=params)
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\jira\client.py", line 82, in _request
+    raise JiraClientError("Jira authentication failed - check credentials")
+src.jira.client.JiraClientError: Jira authentication failed - check credentials
+2026-07-16 14:28:50,294 | INFO     | src.jira.client | Querying Jira with JQL: project = '8 FL, CAN LS, HS CG903' and status != Closed AND status != Resolved AND reporter = currentUser() AND assignee != currentUser()
+2026-07-16 14:28:50,374 | ERROR    | src.workflows.reminder_workflow | User f.radfar101799: Jira search failed for project '8 FL, CAN LS, HS CG903'
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 100, in run
+    issues = self._jira.search(jql)
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\jira\client.py", line 128, in search
+    response = self._request("GET", self.SEARCH_ENDPOINT, params=params)
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\jira\client.py", line 82, in _request
+    raise JiraClientError("Jira authentication failed - check credentials")
+src.jira.client.JiraClientError: Jira authentication failed - check credentials
+2026-07-16 14:49:34,613 | INFO     | src.jira.client | Querying Jira with JQL: project = 'Envoy Cockpit - AC8015I Platform' and status != Closed AND status != Resolved AND reporter = H.Farzandi116183
+2026-07-16 14:49:34,717 | INFO     | src.jira.client | Jira returned 35 issue(s)
+2026-07-16 14:49:37,222 | ERROR    | src.workflows.reminder_workflow | User F.Radfar101799: unexpected failure during send_reminders
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 126, in run
+    self._send_one_reminder(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        reminder_id, assignee_email, assignee_issues
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 167, in _send_one_reminder
+    entry_id, conversation_id, conversation_index = self._outlook.send_html_email(
+                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        to_email=assignee_email, subject=subject, html_body=html_body
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\outlook\client.py", line 148, in send_html_email
+    entry_id = getattr(mail, "EntryID", None)
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\.venv\Lib\site-packages\win32com\client\dynamic.py", line 618, in __getattr__
+    ret = self._oleobj_.Invoke(retEntry.dispid, 0, invoke_type, 1)
+pywintypes.com_error: (-2147352567, 'Exception occurred.', (4096, 'Microsoft Outlook', 'The item has been moved or deleted.', None, 0, -2147221238), None)
+2026-07-17 09:30:35,237 | INFO     | src.jira.client | Querying Jira with JQL: project = 'Envoy Cockpit - AC8015I Platform' and status != Closed AND status != Resolved AND reporter = H.Farzandi116183
+2026-07-17 09:30:36,122 | INFO     | src.jira.client | Jira returned 35 issue(s)
+2026-07-17 09:30:36,312 | ERROR    | src.workflows.reminder_workflow | User F.Radfar101799: unexpected failure during send_reminders
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 126, in run
+    self._send_one_reminder(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        reminder_id, assignee_email, assignee_issues
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 167, in _send_one_reminder
+    entry_id, conversation_id, conversation_index = self._outlook.send_html_email(
+                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        to_email=assignee_email, subject=subject, html_body=html_body
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\outlook\client.py", line 148, in send_html_email
+    entry_id = getattr(mail, "EntryID", None)
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\.venv\Lib\site-packages\win32com\client\dynamic.py", line 618, in __getattr__
+    ret = self._oleobj_.Invoke(retEntry.dispid, 0, invoke_type, 1)
+pywintypes.com_error: (-2147352567, 'Exception occurred.', (4096, 'Microsoft Outlook', 'The item has been moved or deleted.', None, 0, -2147221238), None)
+2026-07-17 09:31:16,926 | INFO     | src.jira.client | Querying Jira with JQL: project = 'Envoy Cockpit - AC8015I Platform' and status != Closed AND status != Resolved AND reporter = H.Farzandi116183
+2026-07-17 09:31:16,999 | INFO     | src.jira.client | Jira returned 35 issue(s)
+2026-07-17 09:31:17,110 | ERROR    | src.workflows.reminder_workflow | User F.Radfar101799: unexpected failure during send_reminders
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 126, in run
+    self._send_one_reminder(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        reminder_id, assignee_email, assignee_issues
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 167, in _send_one_reminder
+    entry_id, conversation_id, conversation_index = self._outlook.send_html_email(
+                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        to_email=assignee_email, subject=subject, html_body=html_body
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\outlook\client.py", line 148, in send_html_email
+    entry_id = getattr(mail, "EntryID", None)
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\.venv\Lib\site-packages\win32com\client\dynamic.py", line 618, in __getattr__
+    ret = self._oleobj_.Invoke(retEntry.dispid, 0, invoke_type, 1)
+pywintypes.com_error: (-2147352567, 'Exception occurred.', (4096, 'Microsoft Outlook', 'The item has been moved or deleted.', None, 0, -2147221238), None)
+2026-07-17 09:50:27,115 | INFO     | src.jira.client | Querying Jira with JQL: project = 'Envoy Cockpit - AC8015I Platform' and status != Closed AND status != Resolved AND reporter = H.Farzandi116183
+2026-07-17 09:50:27,250 | INFO     | src.jira.client | Jira returned 35 issue(s)
+2026-07-17 09:50:27,267 | INFO     | src.jira.client | Querying Jira with JQL: project = 'Envoy Cockpit - AC8015I Platform' AND reporter = H.Farzandi116183 AND resolution = Unresolved AND duedate IS NOT EMPTY AND duedate < startOfDay()
+2026-07-17 09:50:27,503 | INFO     | src.jira.client | Jira returned 7 issue(s)
+2026-07-17 09:50:27,619 | ERROR    | src.workflows.reminder_workflow | User F.Radfar101799: unexpected failure during send_reminders
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 126, in run
+    self._send_one_reminder(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        reminder_id, assignee_email, assignee_issues
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 167, in _send_one_reminder
+    entry_id, conversation_id, conversation_index = self._outlook.send_html_email(
+                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        to_email=assignee_email, subject=subject, html_body=html_body
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\outlook\client.py", line 148, in send_html_email
+    entry_id = getattr(mail, "EntryID", None)
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\.venv\Lib\site-packages\win32com\client\dynamic.py", line 618, in __getattr__
+    ret = self._oleobj_.Invoke(retEntry.dispid, 0, invoke_type, 1)
+pywintypes.com_error: (-2147352567, 'Exception occurred.', (4096, 'Microsoft Outlook', 'The item has been moved or deleted.', None, 0, -2147221238), None)
+2026-07-17 10:06:11,812 | INFO     | src.jira.client | Querying Jira with JQL: project = 'Envoy Cockpit - AC8015I Platform' AND reporter = H.Farzandi116183 AND resolution = Unresolved AND duedate IS NOT EMPTY AND duedate < startOfDay()
+2026-07-17 10:06:11,910 | INFO     | src.jira.client | Jira returned 7 issue(s)
+2026-07-17 10:06:12,020 | ERROR    | src.workflows.reminder_workflow | User F.Radfar101799: unexpected failure during send_reminders
+Traceback (most recent call last):
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 126, in run
+    self._send_one_reminder(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        reminder_id, assignee_email, assignee_issues
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\workflows\reminder_workflow.py", line 167, in _send_one_reminder
+    entry_id, conversation_id, conversation_index = self._outlook.send_html_email(
+                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        to_email=assignee_email, subject=subject, html_body=html_body
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\src\outlook\client.py", line 148, in send_html_email
+    entry_id = getattr(mail, "EntryID", None)
+  File "C:\VsCodeWs\JiraReminder\jira-reminder-outlook-tracker_3\project\.venv\Lib\site-packages\win32com\client\dynamic.py", line 618, in __getattr__
+    ret = self._oleobj_.Invoke(retEntry.dispid, 0, invoke_type, 1)
+pywintypes.com_error: (-2147352567, 'Exception occurred.', (4096, 'Microsoft Outlook', 'The item has been moved or deleted.', None, 0, -2147221238), None)
+2026-07-17 10:14:55,656 | INFO     | src.jira.client | Querying Jira with JQL: project = 'Envoy Cockpit - AC8015I Platform' AND reporter = H.Farzandi116183 AND resolution = Unresolved AND duedate IS NOT EMPTY AND duedate < startOfDay()
+2026-07-17 10:14:55,717 | INFO     | src.jira.client | Jira returned 7 issue(s)
+2026-07-17 10:14:57,831 | INFO     | src.workflows.reminder_workflow | User F.Radfar101799: sent reminder REM-20260717-001 to a.delavar@crouse.ir covering 2 issue(s)
+2026-07-17 10:14:59,901 | INFO     | src.workflows.reminder_workflow | User F.Radfar101799: sent reminder REM-20260717-002 to h.farzandi@crouse.ir covering 2 issue(s)
+2026-07-17 10:15:01,968 | INFO     | src.workflows.reminder_workflow | User F.Radfar101799: sent reminder REM-20260717-003 to a.karimianpour@crouse.ir covering 1 issue(s)
+2026-07-17 10:15:04,037 | INFO     | src.workflows.reminder_workflow | User F.Radfar101799: sent reminder REM-20260717-004 to b.felegari@crouse.ir covering 1 issue(s)
+2026-07-17 10:15:06,107 | INFO     | src.workflows.reminder_workflow | User F.Radfar101799: sent reminder REM-20260717-005 to f.hasannezhad@crouse.ir covering 1 issue(s)
+2026-07-17 12:00:36,967 | INFO     | src.jira.client | Querying Jira with JQL: project = 'Envoy Cockpit - AC8015I Platform' AND reporter = H.Farzandi116183 AND assignee = H.Farzandi116183 AND resolution = Unresolved AND duedate IS NOT EMPTY AND duedate < startOfDay()
+2026-07-17 12:00:37,094 | INFO     | src.jira.client | Jira returned 2 issue(s)
+2026-07-17 12:00:37,114 | INFO     | src.email_sender.smtp_client | Connecting to SMTP server localhost:1025...
+2026-07-17 12:00:38,454 | INFO     | src.email_sender.smtp_client | Email successfully sent to h.farzandi@crouse.ir
+2026-07-17 12:00:38,467 | INFO     | src.workflows.reminder_workflow | User F.Radfar101799: sent reminder REM-20260717-006 to h.farzandi@crouse.ir covering 2 issue(s)
